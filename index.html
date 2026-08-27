@@ -1,0 +1,868 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ARTE — Editor de Vídeo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER */
+
+header {
+    height: 80px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #222;
+    position: sticky;
+    top: 0;
+    background: rgba(8,8,8,.92);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: #d8ff3e;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    font-size: 13px;
+    color: #999;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.contact-button {
+    border: 1px solid #444;
+    padding: 11px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+    padding: 100px 7%;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.small-title {
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 8vw, 125px);
+    line-height: .88;
+    letter-spacing: -7px;
+    margin: 25px 0 35px;
+}
+
+.hero h1 span {
+    color: #d8ff3e;
+}
+
+.hero p {
+    max-width: 550px;
+    color: #999;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.button {
+    padding: 15px 23px;
+    border-radius: 40px;
+    border: 1px solid #444;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.button-main {
+    background: #d8ff3e;
+    color: #080808;
+    border-color: #d8ff3e;
+}
+
+/* HERO VISUAL */
+
+.visual {
+    height: 500px;
+    border: 1px solid #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle, #222, #090909 65%);
+}
+
+.circle {
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+    background: #d8ff3e;
+    box-shadow: 0 0 100px rgba(216,255,62,.15);
+}
+
+.visual-text {
+    position: absolute;
+    font-size: 105px;
+    font-weight: 900;
+    color: #080808;
+    letter-spacing: -8px;
+}
+
+.visual-label {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #666;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+}
+
+.stat {
+    padding: 35px 7%;
+    border-right: 1px solid #222;
+}
+
+.stat:last-child {
+    border: none;
+}
+
+.stat strong {
+    font-size: 35px;
+}
+
+.stat p {
+    color: #777;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+/* SECTIONS */
+
+section.content {
+    padding: 130px 7%;
+    border-bottom: 1px solid #222;
+}
+
+.section-number {
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.content h2 {
+    font-size: clamp(50px, 6vw, 85px);
+    line-height: .95;
+    letter-spacing: -5px;
+    margin-top: 55px;
+}
+
+.content h2 span {
+    color: #d8ff3e;
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+}
+
+.about-text {
+    margin-top: 60px;
+}
+
+.about-text p {
+    color: #999;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* PORTFOLIO */
+
+.portfolio-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 50px;
+}
+
+.portfolio-title p {
+    max-width: 300px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.projects {
+    margin-top: 70px;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 45px 25px;
+}
+
+.project {
+    display: block;
+}
+
+.video {
+    aspect-ratio: 16/9;
+    background: #151515;
+    border: 1px solid #292929;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: .3s;
+}
+
+.video:hover {
+    border-color: #555;
+    transform: translateY(-3px);
+}
+
+.play {
+    width: 60px;
+    height: 60px;
+    border: 1px solid #555;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #d8ff3e;
+}
+
+.video-name {
+    position: absolute;
+    bottom: 15px;
+    left: 18px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #666;
+}
+
+.project-info {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 15px;
+    border-top: 1px solid #222;
+    margin-top: 13px;
+}
+
+.project-info span {
+    color: #666;
+    font-size: 10px;
+}
+
+.project-info h3 {
+    font-size: 13px;
+    font-weight: normal;
+}
+
+/* SHORTS */
+
+.shorts {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.short .video {
+    aspect-ratio: 9/16;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: #111;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    margin-top: 60px;
+}
+
+.contacts {
+    border-top: 1px solid #292929;
+}
+
+.contacts a {
+    display: flex;
+    justify-content: space-between;
+    padding: 22px 0;
+    border-bottom: 1px solid #292929;
+    font-size: 12px;
+}
+
+.contacts span {
+    color: #666;
+}
+
+.contacts a:hover {
+    color: #d8ff3e;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 7%;
+    display: flex;
+    justify-content: space-between;
+    color: #555;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 80px 5%;
+    }
+
+    .hero h1 {
+        font-size: 65px;
+        letter-spacing: -4px;
+    }
+
+    .visual {
+        height: 350px;
+    }
+
+    .circle {
+        width: 210px;
+        height: 210px;
+    }
+
+    .visual-text {
+        font-size: 75px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat {
+        border-right: none;
+        border-bottom: 1px solid #222;
+    }
+
+    section.content {
+        padding: 80px 5%;
+    }
+
+    .about,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+
+    .shorts {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    footer {
+        padding: 25px 5%;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="#" class="logo">
+        ARTE<span>.</span>
+    </a>
+
+    <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#contato">Contato</a>
+    </nav>
+
+    <a href="#contato" class="contact-button">
+        VAMOS TRABALHAR
+    </a>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div>
+
+        <div class="small-title">
+            VIDEO EDITOR · BRAZIL / WORLDWIDE
+        </div>
+
+        <h1>
+            Eu transformo<br>
+            <span>ideias em vídeos.</span>
+        </h1>
+
+        <p>
+            Sou Arthur, mas pode me chamar de Arte.
+            Editor de vídeo profissional há 3 anos,
+            trabalhando com clientes do Brasil e do exterior.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#portfolio" class="button button-main">
+                VER PORTFÓLIO ↗
+            </a>
+
+            <a href="#contato" class="button">
+                CONTATO
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="visual">
+
+        <div class="circle"></div>
+
+        <div class="visual-text">
+            ARTE
+        </div>
+
+        <div class="visual-label">
+            VIDEO EDITOR
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<div class="stats">
+
+    <div class="stat">
+        <strong>3+</strong>
+        <p>Anos de experiência profissional</p>
+    </div>
+
+    <div class="stat">
+        <strong>BR</strong>
+        <p>Clientes no Brasil</p>
+    </div>
+
+    <div class="stat">
+        <strong>INT.</strong>
+        <p>Clientes internacionais</p>
+    </div>
+
+</div>
+
+
+<!-- SOBRE -->
+
+<section class="content" id="sobre">
+
+    <div class="section-number">
+        01 / SOBRE
+    </div>
+
+    <div class="about">
+
+        <div>
+
+            <h2>
+                Edição que<br>
+                <span>prende atenção.</span>
+            </h2>
+
+        </div>
+
+        <div class="about-text">
+
+            <p>
+                Meu trabalho vai além de simplesmente cortar cenas.
+                Penso no ritmo, na narrativa, nos efeitos e em cada
+                detalhe que faz um vídeo funcionar.
+            </p>
+
+            <p>
+                Há três anos trabalho profissionalmente com edição,
+                criando projetos para clientes brasileiros e
+                internacionais.
+            </p>
+
+            <p>
+                Cada projeto tem um objetivo diferente.
+                Minha função é transformar esse objetivo em um
+                vídeo que seja interessante de assistir.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PORTFÓLIO -->
+
+<section class="content" id="portfolio">
+
+    <div class="section-number">
+        02 / PORTFÓLIO
+    </div>
+
+    <div class="portfolio-title">
+
+        <h2>
+            Meus<br>
+            <span>trabalhos.</span>
+        </h2>
+
+        <p>
+            Aqui você pode adicionar seus principais projetos.
+            Basta substituir os espaços pelos seus vídeos.
+        </p>
+
+    </div>
+
+
+    <div class="projects">
+
+
+        <a href="#" class="project">
+
+            <div class="video">
+
+                <div class="play">▶</div>
+
+                <div class="video-name">
+                    PROJETO 01
+                </div>
+
+            </div>
+
+            <div class="project-info">
+
+                <span>01</span>
+
+                <h3>
+                    Vídeo para YouTube
+                </h3>
+
+                <span>16:9</span>
+
+            </div>
+
+        </a>
+
+
+        <a href="#" class="project">
+
+            <div class="video">
+
+                <div class="play">▶</div>
+
+                <div class="video-name">
+                    PROJETO 02
+                </div>
+
+            </div>
+
+            <div class="project-info">
+
+                <span>02</span>
+
+                <h3>
+                    Vídeo para YouTube
+                </h3>
+
+                <span>16:9</span>
+
+            </div>
+
+        </a>
+
+
+        <a href="#" class="project">
+
+            <div class="video">
+
+                <div class="play">▶</div>
+
+                <div class="video-name">
+                    PROJETO 03
+                </div>
+
+            </div>
+
+            <div class="project-info">
+
+                <span>03</span>
+
+                <h3>
+                    Edição de conteúdo
+                </h3>
+
+                <span>16:9</span>
+
+            </div>
+
+        </a>
+
+
+        <a href="#" class="project">
+
+            <div class="video">
+
+                <div class="play">▶</div>
+
+                <div class="video-name">
+                    PROJETO 04
+                </div>
+
+            </div>
+
+            <div class="project-info">
+
+                <span>04</span>
+
+                <h3>
+                    Edição de conteúdo
+                </h3>
+
+                <span>16:9</span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+
+    <!-- SHORTS -->
+
+    <div class="section-number" style="margin-top:110px;">
+        SHORT FORM
+    </div>
+
+    <div class="shorts">
+
+        <a href="#" class="project short">
+
+            <div class="video">
+                <div class="play">▶</div>
+                <div class="video-name">SHORT 01</div>
+            </div>
+
+        </a>
+
+        <a href="#" class="project short">
+
+            <div class="video">
+                <div class="play">▶</div>
+                <div class="video-name">SHORT 02</div>
+            </div>
+
+        </a>
+
+        <a href="#" class="project short">
+
+            <div class="video">
+                <div class="play">▶</div>
+                <div class="video-name">SHORT 03</div>
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- CONTATO -->
+
+<section class="content contact-section" id="contato">
+
+    <div class="section-number">
+        03 / CONTATO
+    </div>
+
+    <div class="contact-grid">
+
+        <div>
+
+            <div class="small-title">
+                TEM UM PROJETO?
+            </div>
+
+            <h2>
+                Vamos fazer<br>
+                <span>algo incrível.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="contacts">
+
+            <!-- TROQUE SEUS LINKS ABAIXO -->
+
+            <a href="mailto:SEUEMAIL@gmail.com">
+
+                <span>E-mail</span>
+
+                <strong>
+                    SEUEMAIL@gmail.com ↗
+                </strong>
+
+            </a>
+
+
+            <a href="#" target="_blank">
+
+                <span>Instagram</span>
+
+                <strong>
+                    @SEUINSTAGRAM ↗
+                </strong>
+
+            </a>
+
+
+            <a href="#" target="_blank">
+
+                <span>Discord</span>
+
+                <strong>
+                    SEUUSUARIO ↗
+                </strong>
+
+            </a>
+
+
+            <a href="#" target="_blank">
+
+                <span>LinkedIn</span>
+
+                <strong>
+                    SEUPERFIL ↗
+                </strong>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <span>
+        © 2026 ARTE — EDITOR DE VÍDEO
+    </span>
+
+    <span>
+        BRAZIL / WORLDWIDE
+    </span>
+
+</footer>
+
+</body>
+</html>
+```
